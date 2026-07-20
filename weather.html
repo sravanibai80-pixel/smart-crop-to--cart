@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Crop Weather</title>
+
+<style>
+
+body{
+
+margin:0;
+font-family:Arial;
+background:#eef7ee;
+
+}
+
+
+header{
+
+background:#2e7d32;
+color:white;
+padding:20px;
+text-align:center;
+
+}
+
+
+.weather-container{
+
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+margin:40px;
+
+}
+
+
+.card{
+
+background:white;
+width:250px;
+padding:25px;
+text-align:center;
+border-radius:15px;
+box-shadow:0 0 15px gray;
+
+}
+
+
+.card h2{
+
+color:green;
+
+}
+
+
+.icon{
+
+font-size:45px;
+
+}
+
+
+.advice{
+
+background:#d9ffd9;
+padding:25px;
+margin:30px;
+border-radius:10px;
+text-align:center;
+
+}
+
+
+button{
+
+background:green;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:5px;
+cursor:pointer;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>🌦 Smart Crop Weather Monitoring</h1>
+
+</header>
+
+
+
+<div class="weather-container">
+
+
+<div class="card">
+
+<div class="icon">🌡</div>
+
+<h2>Temperature</h2>
+
+<p id="temp">30°C</p>
+
+</div>
+
+
+
+<div class="card">
+
+<div class="icon">💧</div>
+
+<h2>Humidity</h2>
+
+<p id="humidity">70%</p>
+
+</div>
+
+
+
+<div class="card">
+
+<div class="icon">🌧</div>
+
+<h2>Rainfall</h2>
+
+<p id="rain">20%</p>
+
+</div>
+
+
+
+<div class="card">
+
+<div class="icon">💨</div>
+
+<h2>Wind Speed</h2>
+
+<p id="wind">12 km/hr</p>
+
+</div>
+
+
+</div>
+
+
+
+<div class="advice">
+
+<h2>🌱 Farming Advice</h2>
+
+<p id="message">
+
+Weather is suitable for crop growth.
+
+</p>
+
+
+<button onclick="checkWeather()">
+
+Check Farming Condition
+
+</button>
+
+
+</div>
+
+
+
+<script>
+
+
+function checkWeather(){
+
+
+let temp=30;
+
+
+if(temp>35){
+
+
+document.getElementById("message").innerHTML=
+
+"⚠ High temperature. Increase irrigation.";
+
+
+}
+
+else{
+
+
+document.getElementById("message").innerHTML=
+
+"✅ Good climate. Continue normal farming.";
+
+
+}
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

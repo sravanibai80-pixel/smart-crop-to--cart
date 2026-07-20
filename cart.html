@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Crop To Cart - Cart</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#eef7ee;
+}
+
+
+header{
+
+    background:#2e7d32;
+    color:white;
+    padding:20px;
+    text-align:center;
+
+}
+
+
+header a{
+
+    color:white;
+    text-decoration:none;
+    margin:15px;
+
+}
+
+
+.cart-box{
+
+    width:80%;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 15px gray;
+
+}
+
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+
+th{
+
+    background:green;
+    color:white;
+    padding:12px;
+
+}
+
+
+td{
+
+    text-align:center;
+    padding:15px;
+    border-bottom:1px solid #ddd;
+
+}
+
+
+button{
+
+    background:green;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+    border-radius:5px;
+
+}
+
+
+button:hover{
+
+    background:darkgreen;
+
+}
+
+
+.remove{
+
+    background:red;
+
+}
+
+
+.total{
+
+    text-align:right;
+    font-size:25px;
+    color:green;
+
+}
+
+
+.order{
+
+    text-align:center;
+    margin-top:20px;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>🛒 Your Shopping Cart</h1>
+
+<a href="market.html">Continue Shopping</a>
+
+</header>
+
+
+
+<div class="cart-box">
+
+
+<table>
+
+
+<tr>
+
+<th>Crop</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Total</th>
+<th>Action</th>
+
+</tr>
+
+
+<tr>
+
+<td>🌾 Rice</td>
+
+<td>₹45</td>
+
+<td>
+<input type="number" value="1" min="1"
+onchange="calculate()">
+</td>
+
+<td>₹45</td>
+
+<td>
+
+<button class="remove"
+onclick="removeItem(this)">
+Remove
+
+</button>
+
+</td>
+
+
+</tr>
+
+
+<tr>
+
+<td>🍅 Tomato</td>
+
+<td>₹30</td>
+
+<td>
+
+<input type="number" value="1" min="1"
+onchange="calculate()">
+
+</td>
+
+<td>₹30</td>
+
+
+<td>
+
+<button class="remove"
+onclick="removeItem(this)">
+Remove
+
+</button>
+
+</td>
+
+
+</tr>
+
+
+
+</table>
+
+
+<h2 class="total">
+
+Total : ₹<span id="total">75</span>
+
+</h2>
+
+
+
+<div class="order">
+
+<button onclick="placeOrder()">
+
+📦 Place Order
+
+</button>
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+function calculate(){
+
+
+let rows=document.querySelectorAll("table tr");
+
+let total=0;
+
+
+for(let i=1;i<rows.length;i++){
+
+
+let price=parseInt(rows[i].cells[1].innerHTML.replace("₹",""));
+
+let quantity=rows[i].cells[2].children[0].value;
+
+
+let amount=price*quantity;
+
+
+rows[i].cells[3].innerHTML="₹"+amount;
+
+
+total+=amount;
+
+
+}
+
+
+document.getElementById("total").innerHTML=total;
+
+
+}
+
+
+
+
+function removeItem(button){
+
+
+let row=button.parentElement.parentElement;
+
+
+row.remove();
+
+
+calculate();
+
+
+}
+
+
+
+
+function placeOrder(){
+
+
+let amount=document.getElementById("total").innerHTML;
+
+
+if(amount==0){
+
+
+alert("Cart is Empty");
+
+
+}
+
+else{
+
+
+alert(
+"✅ Order Placed Successfully!\n"+
+"Total Amount: ₹"+amount
+);
+
+
+window.location="index.html";
+
+
+}
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>

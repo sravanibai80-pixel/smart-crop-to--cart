@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Crop Marketplace</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef7ee;
+}
+
+header{
+background:#2e7d32;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+header a{
+color:white;
+text-decoration:none;
+margin:15px;
+font-weight:bold;
+}
+
+.search{
+text-align:center;
+margin:30px;
+}
+
+.search input{
+padding:10px;
+width:300px;
+border:2px solid green;
+border-radius:5px;
+}
+
+.search button{
+padding:10px 20px;
+background:green;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+.container{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+padding:20px;
+}
+
+.card{
+width:240px;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+text-align:center;
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card h3{
+margin:10px;
+color:green;
+}
+
+.price{
+font-size:20px;
+font-weight:bold;
+color:red;
+}
+
+.quantity{
+width:70px;
+padding:5px;
+margin:10px;
+}
+
+.card button{
+background:green;
+color:white;
+border:none;
+padding:10px 20px;
+margin-bottom:15px;
+cursor:pointer;
+border-radius:5px;
+}
+
+.card button:hover{
+background:darkgreen;
+}
+
+table{
+width:80%;
+margin:40px auto;
+border-collapse:collapse;
+background:white;
+box-shadow:0 0 10px gray;
+}
+
+th{
+background:green;
+color:white;
+padding:12px;
+}
+
+td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+.profit{
+width:350px;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+text-align:center;
+}
+
+.profit input{
+width:90%;
+padding:10px;
+margin:10px;
+}
+
+.profit button{
+background:green;
+color:white;
+padding:10px 20px;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+footer{
+background:#2e7d32;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🛒 Smart Crop Marketplace</h1>
+
+<br>
+
+<a href="index.html">Home</a>
+<a href="crops.html">Crop Recommendation</a>
+<a href="cart.html">Cart (<span id="cart">0</span>)</a>
+
+</header>
+
+<div class="search">
+
+<input type="text" id="search" placeholder="Search Crop">
+
+<button onclick="searchCrop()">Search</button>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<img src="images\rice.jpg">
+
+
+<h3>🌾 Rice</h3>
+
+<p class="price">₹45/kg</p>
+
+<input type="number" value="1" min="1" class="quantity">
+
+<br>
+
+<button onclick="addCart()">Add to Cart</button>
+
+</div>
+
+<div class="card">
+
+<img src="images\tamoto.jpg">
+
+
+<h3>🍅 Tomato</h3>
+
+<p class="price">₹30/kg</p>
+
+<input type="number" value="1" min="1" class="quantity">
+
+<br>
+
+<button onclick="addCart()">Add to Cart</button>
+
+</div>
+
+<div class="card">
+
+<img src="images\maize.jpg">
+
+<h3>🌽 Maize</h3>
+
+<p class="price">₹28/kg</p>
+
+<input type="number" value="1" min="1" class="quantity">
+
+<br>
+
+<button onclick="addCart()">Add to Cart</button>
+
+</div>
+
+<div class="card">
+
+<img src="images\cotton.jpg">
+
+<h3>🌿 Cotton</h3>
+
+<p class="price">₹70/kg</p>
+
+<input type="number" value="1" min="1" class="quantity">
+
+<br>
+
+<button onclick="addCart()">Add to Cart</button>
+
+</div>
+
+</div>
+
+<h2 style="text-align:center;color:green;">📈 Today's Market Prices</h2>
+
+<table>
+
+<tr>
+
+<th>Crop</th>
+
+<th>Price per Kg</th>
+
+<th>Market</th>
+
+</tr>
+
+<tr>
+
+<td>🌾 Rice</td>
+
+<td>₹45</td>
+
+<td>Local Market</td>
+
+</tr>
+
+<tr>
+
+<td>🍅 Tomato</td>
+
+<td>₹30</td>
+
+<td>Wholesale Market</td>
+
+</tr>
+
+<tr>
+
+<td>🌽 Maize</td>
+
+<td>₹28</td>
+
+<td>District Market</td>
+
+</tr>
+
+<tr>
+
+<td>🌿 Cotton</td>
+
+<td>₹70</td>
+
+<td>National Market</td>
+
+</tr>
+
+</table>
+
+<div class="profit">
+
+<h2>💰 Profit Calculator</h2>
+
+<input type="number" id="quantity" placeholder="Enter Quantity (kg)">
+
+<br>
+
+<button onclick="profit()">Calculate</button>
+
+<h3 id="result"></h3>
+
+</div>
+
+<footer>
+
+© 2026 Smart Crop To Cart
+
+</footer>
+
+<script>
+
+let cart=0;
+
+function addCart(){
+
+cart++;
+
+document.getElementById("cart").innerHTML=cart;
+
+alert("✅ Crop Added to Cart");
+
+}
+
+function searchCrop(){
+
+let crop=document.getElementById("search").value.toLowerCase();
+
+if(crop=="rice")
+
+alert("🌾 Rice Available");
+
+else if(crop=="tomato")
+
+alert("🍅 Tomato Available");
+
+else if(crop=="maize")
+
+alert("🌽 Maize Available");
+
+else if(crop=="cotton")
+
+alert("🌿 Cotton Available");
+
+else
+
+alert("❌ Crop Not Found");
+
+}
+
+function profit(){
+
+let qty=document.getElementById("quantity").value;
+
+if(qty==""){
+
+alert("Enter Quantity");
+
+return;
+
+}
+
+let total=qty*45;
+
+document.getElementById("result").innerHTML="Expected Income: ₹"+total;
+
+}
+
+</script>
+
+</body>
+</html>
